@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parent
+domain = 'stupidgamesforgenx.com'
+home = f'https://{domain}/'
 launches = {
     'The Joy of Ex': 'https://the-joy-of-ex.sdruckerfig2.chatgpt.site/',
     'Dusk Vector': 'https://sdruckerfig.github.io/DuskVector/play/',
@@ -25,9 +27,16 @@ class Catalog(HTMLParser):
         self.field = None
         self.games = set()
         self.links = set()
+        self.canonical = []
+        self.social = {}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'link' and a.get('rel') == 'canonical':
+            self.canonical.append(a['href'])
+            return
+        if tag == 'meta' and a.get('property') in ('og:url', 'og:image'):
+            self.social[a['property']] = a['content']
         for name in ('href', 'src', 'data-next'):
             path = a.get(name, '')
             if path.startswith('https:'):
@@ -76,9 +85,12 @@ class Catalog(HTMLParser):
 
 catalog = Catalog()
 catalog.feed((root / 'index.html').read_text())
+assert (root / 'CNAME').read_text().strip() == domain, 'Unexpected Pages domain'
+assert catalog.canonical == [home], 'Expected exactly one canonical URL'
+assert catalog.social == {'og:url': home, 'og:image': home + 'assets/share.jpg'}
 assert catalog.games == set(launches) | previews
 assert catalog.links == set(launches.values())
 for path in re.findall(r'url\(([^)]+)\)', (root / 'style.css').read_text()):
     asset(path)
 asset('assets/share.jpg')
-print('Verified six games, four public links, two previews, dates and local assets.')
+print('Verified domain, social metadata, six games, four public links, two previews, dates and local assets.')

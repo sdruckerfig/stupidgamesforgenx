@@ -1,6 +1,6 @@
 # Stupid Games for GenX
 
-[Visit the arcade](https://sdruckerfig.github.io/stupidgamesforgenx/)
+[Visit the arcade](https://stupidgamesforgenx.com/)
 
 A static promotional site for six games by Lazy Dad Partners LLC. The four Play buttons open the public games directly. Nuke ’Em Till They Glow and Dating Simulator are screenshot previews only. The repo contains no game builds.
 
