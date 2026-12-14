@@ -1,0 +1,34 @@
+{
+  "arcade": {
+    "voice": "Daniel",
+    "text": "[deadpan] Stupid Games for Gen X. Your reflexes peaked in nineteen eighty-seven. [short pause] [dryly] Prove us wrong."
+  },
+  "ex": {
+    "voice": "Daniel",
+    "text": "[deadpan] The Joy of Ex. [short pause] You’ve been divorced for nine days. Five hundred people are waiting for your marriage advice. Fix the dead mic. [dryly] Or, hear us out… don’t."
+  },
+  "echo": {
+    "voice": "Daniel",
+    "text": "[deadpan] Echo Six. [short pause] Your wingman is a six-second replay of your own flying. Race through a canyon, save a train, and try to remember… [dryly] if you were any good six seconds ago."
+  },
+  "dates": {
+    "voice": "Lily",
+    "text": "[deadpan] Fifty Worst Dates. [short pause] Your date brought Mom and Grandma. Grandma slips you a note under the table. [dryly] She wants out, too. [short pause] Talk your way through fifty disasters inspired by real dates."
+  },
+  "dusk": {
+    "voice": "Lily",
+    "text": "[deadpan] Dusk Vector. [short pause] Three survivors are stranded in the mountains of Vesper. Fly in, track their beacons and pick them up. [dryly] Apparently, “call when you get there” was too much to ask."
+  },
+  "battles": {
+    "voice": "Daniel",
+    "text": "[deadpan] Desperate Battles. [short pause] Five outposts are under siege. You have one ship, and a clock that keeps ticking while you read the manual. [short pause] [dryly] Finally, a realistic middle-management simulator."
+  },
+  "rapid": {
+    "voice": "Lily",
+    "text": "[deadpan] Rapid Disassembly. [short pause] Design a starship. Plot your moves. Watch both fleets carry out sixteen seconds of orders at once. [short pause] [dryly] You spent longer naming your ship than it lasted."
+  },
+  "nuke": {
+    "voice": "Daniel",
+    "text": "[deadpan] Nuke ’Em Till They Glow. [short pause] Three robot maintenance crews inherited a planet. Build a base, claim the glowing real estate, and settle the first [dryly] H O A dispute visible from space."
+  }
+}

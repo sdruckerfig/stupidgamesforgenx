@@ -82,6 +82,14 @@ function soundtrack(context) {
 let context;
 let track;
 let playing;
+let musicLevel = 1;
+
+export function duckMusic(speaking) {
+  musicLevel = speaking ? 0.18 : 1;
+  if (playing) {
+    playing.gain.gain.setTargetAtTime(musicLevel, context.currentTime, speaking ? 0.04 : 0.16);
+  }
+}
 
 function stop() {
   if (!playing) return;
@@ -93,6 +101,8 @@ function stop() {
     return;
   }
   const end = context.currentTime + 0.025;
+  gain.gain.cancelScheduledValues(context.currentTime);
+  gain.gain.setValueAtTime(gain.gain.value, context.currentTime);
   gain.gain.linearRampToValueAtTime(0, end);
   source.onended = () => {
     gain.disconnect();
@@ -107,6 +117,7 @@ export async function setMusic(enabled) {
   context ??= new AudioContext();
   const source = context.createBufferSource();
   const gain = context.createGain();
+  gain.gain.value = musicLevel;
   track ??= soundtrack(context);
   source.buffer = track;
   source.loop = true;

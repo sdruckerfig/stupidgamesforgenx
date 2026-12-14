@@ -17,7 +17,17 @@ Each `article` in [index.html](index.html) contains the description, accent colo
 3. A public game has a `.launch` link. A preview has a `.preview` link to its first screenshot. Never include private build URLs, credentials or unpublished binaries. The filter and random picker derive eligibility from the launch links.
 4. Run `python3 check.py`, `node --check arcade.js` and `node --check music.js`. Exercise the galleries with arrow keys and Escape at phone and desktop widths before pushing.
 
-[arcade.js](arcade.js) controls the dialogs, filters, random selection and music switch. [music.js](music.js) synthesizes an original tune, “Past Curfew,” after the listener opts in. [style.css](style.css) includes the responsive layouts, motion preferences and local font faces.
+[arcade.js](arcade.js) controls the dialogs, filters, random selection, narration and music switch. [music.js](music.js) synthesizes an original tune, “Past Curfew,” after the listener opts in. [style.css](style.css) includes the responsive layouts, motion preferences and local font faces.
+
+## Narrated intros
+
+Press the speaker beside the tagline or **Listen** beside a game title. The arcade loads one local MP3 on demand and lowers the music until the intro finishes. Playback never calls ElevenLabs.
+
+Daniel and Lily read the [scripts](intros.json) in ElevenLabs v4. Keep the script and visible copy in sync, including the title. Bracketed directions mark pauses and deadpan delivery.
+
+1. Preview a script for free with `python3 record.py dates`. Run `python3 record.py --help` for the other names.
+2. To replace that clip, install FFmpeg and provide `ELEVENLABS_API_KEY` through the shell environment. Keep credentials outside the site directory. Run `python3 record.py dates --record` to spend ElevenLabs credits for that one clip.
+3. Review the new MP3, run `python3 check.py` and test Listen, Stop and the music switch before publishing.
 
 ## Credits
 

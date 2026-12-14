@@ -2,6 +2,7 @@
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 
 root = Path(__file__).resolve().parent
@@ -16,6 +17,14 @@ launches = {
     'Rapid Disassembly': 'https://rapid-disassembly.pages.dev/',
 }
 previews = {'Nuke ’Em Till They Glow'}
+scripts = json.loads((root / 'intros.json').read_text())
+
+
+def spoken_words(text):
+    text = re.sub(r'\[[^\]]+\]', '', text.lower())
+    for digits, words in [('1987', 'nineteen eighty-seven'), ('50', 'fifty'), ('16', 'sixteen')]:
+        text = text.replace(digits, words)
+    return re.sub('[^a-z0-9]', '', text)
 
 
 def asset(path):
@@ -28,6 +37,9 @@ class Catalog(HTMLParser):
         self.card = None
         self.field = None
         self.games = set()
+        self.intros = set()
+        self.intro = None
+        self.heading = ''
         self.links = set()
         self.canonical = []
         self.social = {}
@@ -39,20 +51,30 @@ class Catalog(HTMLParser):
             return
         if tag == 'meta' and a.get('property') in ('og:url', 'og:image'):
             self.social[a['property']] = a['content']
-        for name in ('href', 'src', 'data-next'):
+        for name in ('href', 'src', 'data-next', 'data-intro'):
             path = a.get(name, '')
             if path.startswith('https:'):
                 self.links.add(path)
             elif path and not path.startswith('#'):
-                asset(path)
+                asset(path.split('?')[0])
         if tag == 'article':
             self.card = {}
+        if tag == 'img' and self.field == 'h1':
+            self.heading = a['alt']
+        if 'data-intro' in a:
+            path = a['data-intro']
+            self.intro = Path(path).stem
+            assert path == f'assets/intros/{self.intro}.mp3', path
+            assert self.intro in scripts and self.intro not in self.intros, path
+            assert (root / path).stat().st_size > 10000, path
+            self.intros.add(self.intro)
+            self.copy = ''
+        if tag in ('h1', 'h3', 'time', 'p'):
+            self.field = tag
         if self.card is None:
             return
         if tag == 'time':
             self.card['when'] = date.fromisoformat(a['datetime'])
-        if tag in ('h3', 'time'):
-            self.field = tag
         if tag == 'a':
             self.card[a['class'].split()[-1]] = a['href']
             if 'data-next' in a:
@@ -63,10 +85,17 @@ class Catalog(HTMLParser):
             self.card['thumbnail'] = a['src']
 
     def handle_data(self, value):
-        if self.field:
+        if self.field == 'p' and self.intro:
+            self.copy += value
+        elif self.field in ('h3', 'time'):
             self.card[self.field] = value
 
     def handle_endtag(self, tag):
+        if tag == 'p' and self.intro:
+            title = self.card['h3'] if self.card else self.heading
+            script = scripts[self.intro]['text']
+            assert spoken_words(title + self.copy) == spoken_words(script), f'Check narration for {title}'
+            self.intro = None
         if tag == self.field:
             self.field = None
         if tag != 'article':
@@ -91,9 +120,10 @@ assert (root / 'CNAME').read_text().strip() == domain, 'Unexpected Pages domain'
 assert catalog.canonical == [home], 'Expected exactly one canonical URL'
 assert catalog.social == {'og:url': home, 'og:image': home + 'assets/share.jpg'}
 assert catalog.games == set(launches) | previews
+assert catalog.intros == set(scripts) and len(scripts) == len(catalog.games) + 1
 assert catalog.links == set(launches.values())
 for path in re.findall(r'url\(([^)]+)\)', (root / 'style.css').read_text()):
     asset(path)
 asset('assets/share.jpg')
 print(f'Verified domain, social metadata, {len(catalog.games)} games, {len(launches)} public links, '
-      f'{len(previews)} preview, dates and local assets.')
+      f'{len(previews)} preview, {len(scripts)} narrated intros, dates and local assets.')

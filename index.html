@@ -16,8 +16,8 @@
   <link rel="preload" as="image" href="assets/basement.webp">
   <link rel="preload" as="image" href="assets/title.webp">
   <link rel="preload" as="font" href="assets/fonts/space-grotesk.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="arcade.js"></script>
+  <link rel="stylesheet" href="style.css?v=voice1">
+  <script type="module" src="arcade.js?v=voice1"></script>
 </head>
 <body id="top">
   <a class="skip" href="#games">Skip to games</a>
@@ -30,6 +30,12 @@
     </symbol>
     <symbol id="note" viewBox="0 0 18 18">
       <path d="M6 3h5V2h5v12h-1v1h-4v-1h-1v-3h1v-1h3V6h-4v1H7v9H6v1H2v-1H1v-3h1v-1h3V3z"/>
+    </symbol>
+    <symbol id="speaker" viewBox="0 0 20 18">
+      <path d="M1 6h4V4h2V2h3v14H7v-2H5v-2H1zM12 5h2v2h1v4h-1v2h-2v-2h1V7h-1zm3-3h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V6h-1V4h-1z"/>
+    </symbol>
+    <symbol id="stop" viewBox="0 0 20 18">
+      <path d="M4 3h12v12H4z"/>
     </symbol>
     <symbol id="heart" viewBox="0 0 13 11">
       <path d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-2v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1z"/>
@@ -66,7 +72,9 @@
       <div class="room" aria-hidden="true"></div>
       <div class="wrap">
         <h1><img width="1320" height="715" src="assets/title.webp" alt="Stupid Games for GenX" fetchpriority="high"></h1>
-        <p>Your reflexes peaked in 1987. <strong>Prove us wrong.</strong></p>
+        <div class="intro" data-intro="assets/intros/arcade.mp3">
+          <p>Your reflexes peaked in 1987. <strong>Prove us wrong.</strong></p>
+        </div>
         <div class="actions">
           <a href="#games" class="btn primary"><svg aria-hidden="true"><use href="#pad"/></svg>Browse games</a>
           <button id="random" class="btn secondary" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#dice"/></svg>Surprise me</button>
@@ -90,7 +98,9 @@
           </a>
           <div class="details">
             <div class="genre">Point &amp; click <span>Adults only</span></div>
-            <h3>The Joy of Ex</h3>
+            <div class="intro" data-intro="assets/intros/ex.mp3">
+              <h3>The Joy of Ex</h3>
+            </div>
             <p>You’ve been divorced for nine days. Five hundred people are waiting for your marriage advice. Fix the dead mic. Or, hear us out, don’t.</p>
             <div class="meta">
               <time datetime="2026-12-13">Updated Dec 13, 2026</time>
@@ -105,7 +115,9 @@
           </a>
           <div class="details">
             <div class="genre">Helicopter arcade</div>
-            <h3>ECHO SIX</h3>
+            <div class="intro" data-intro="assets/intros/echo.mp3">
+              <h3>ECHO SIX</h3>
+            </div>
             <p>Your wingman is a six-second replay of your own flying. Race through a canyon, save a train and try to remember if you were any good six seconds ago.</p>
             <div class="meta">
               <time datetime="2026-12-13">Updated Dec 13, 2026</time>
@@ -120,7 +132,9 @@
           </a>
           <div class="details">
             <div class="genre">Dating sim</div>
-            <h3>50 Worst Dates</h3>
+            <div class="intro" data-intro="assets/intros/dates.mp3">
+              <h3>50 Worst Dates</h3>
+            </div>
             <p>Your date brought Mom and Grandma. Grandma slips you a note under the table. She wants out, too. Talk your way through 50 disasters inspired by real dates.</p>
             <div class="meta">
               <time datetime="2026-12-14">Updated Dec 14, 2026</time>
@@ -135,7 +149,9 @@
           </a>
           <div class="details">
             <div class="genre">Search &amp; rescue</div>
-            <h3>Dusk Vector</h3>
+            <div class="intro" data-intro="assets/intros/dusk.mp3">
+              <h3>Dusk Vector</h3>
+            </div>
             <p>Three survivors are stranded in the mountains of Vesper. Fly in, track their beacons and pick them up. Apparently “call when you get there” was too much to ask.</p>
             <div class="meta">
               <time datetime="2026-12-12">Updated Dec 12, 2026</time>
@@ -150,7 +166,9 @@
           </a>
           <div class="details">
             <div class="genre">Space combat</div>
-            <h3>Desperate Battles</h3>
+            <div class="intro" data-intro="assets/intros/battles.mp3">
+              <h3>Desperate Battles</h3>
+            </div>
             <p>Five outposts are under siege. You have one ship and a clock that keeps ticking while you read the manual. Finally, a realistic middle-management simulator.</p>
             <div class="meta">
               <time datetime="2026-12-12">Updated Dec 12, 2026</time>
@@ -165,7 +183,9 @@
           </a>
           <div class="details">
             <div class="genre">Fleet tactics</div>
-            <h3>Rapid Disassembly</h3>
+            <div class="intro" data-intro="assets/intros/rapid.mp3">
+              <h3>Rapid Disassembly</h3>
+            </div>
             <p>Design a starship. Plot your moves. Watch both fleets carry out 16 seconds of orders at once. You spent longer naming your ship than it lasted.</p>
             <div class="meta">
               <time datetime="2026-12-11">Updated Dec 11, 2026</time>
@@ -180,7 +200,9 @@
           </a>
           <div class="details">
             <div class="genre">Real-time strategy · Mac <span>Preview</span></div>
-            <h3>Nuke ’Em Till They Glow</h3>
+            <div class="intro" data-intro="assets/intros/nuke.mp3">
+              <h3>Nuke ’Em Till They Glow</h3>
+            </div>
             <p>Three robot maintenance crews inherited a planet. Build a base, claim the glowing real estate and settle the first HOA dispute visible from space.</p>
             <div class="meta">
               <time datetime="2026-12-13">Updated Dec 13, 2026</time>
