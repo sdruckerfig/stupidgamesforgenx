@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08071b">
+  <title>Stupid Games for GenX — Lazy Dad Partners LLC</title>
+  <meta name="description" content="Your reflexes peaked in 1987. Prove us wrong. Play four free browser games and sneak a look at two more from Lazy Dad Partners LLC.">
+  <meta property="og:title" content="Stupid Games for GenX">
+  <meta property="og:description" content="Your reflexes peaked in 1987. Prove us wrong.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sdruckerfig.github.io/stupidgamesforgenx/assets/share.jpg">
+  <link rel="icon" href="assets/alien.svg">
+  <link rel="preload" as="image" href="assets/basement.webp">
+  <link rel="preload" as="image" href="assets/title.webp">
+  <link rel="preload" as="font" href="assets/fonts/space-grotesk.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="arcade.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#games">Skip to games</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="pad" viewBox="0 0 24 18">
+      <path d="M5 1h5v2h4V1h5v2h2v3h1v4h1v6h-2v1h-3v-2h-2v-2H8v2H6v2H3v-1H1v-6h1V6h1V3h2zM6 5v2H4v2h2v2h2V9h2V7H8V5zm9 3v2h2V8zm3-3v2h2V5z" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id="dice" viewBox="0 0 20 20">
+      <g transform="rotate(14 10 10)"><path d="M4 2h12v1h1v1h1v12h-1v1h-1v1H4v-1H3v-1H2V4h1V3h1zm1 3v2h2V5zm8 0v2h2V5zM9 9v2h2V9zm-4 4v2h2v-2zm8 0v2h2v-2z" fill-rule="evenodd"/></g>
+    </symbol>
+    <symbol id="note" viewBox="0 0 18 18">
+      <path d="M6 3h5V2h5v12h-1v1h-4v-1h-1v-3h1v-1h3V6h-4v1H7v9H6v1H2v-1H1v-3h1v-1h3V3z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 13 11">
+      <path d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-2v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1z"/>
+      <path d="M2 2h2v1H3v1H2z" fill="#ffb4ce"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 20 20">
+      <path d="M2 2h6v2H4v4H2zm10 0h6v6h-2V4h-4zM2 12h2v4h4v2H2zm14 0h2v6h-6v-2h4z"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 12 14">
+      <path d="M1 0h2v1h2v2h2v1h2v2h2v2H9v2H7v1H5v2H3v1H1z"/>
+    </symbol>
+    <symbol id="up" viewBox="0 0 16 16">
+      <path d="M7 1h2v2h2v2h2v2h2v2h-3V8h-2V6H9v9H7V6H6v2H4v1H1V7h2V5h2V3h2z"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 16 16">
+      <path d="M2 2l12 12M2 14L14 2" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    </symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Stupid Games for GenX home">
+        <img src="assets/alien.svg" width="42" height="33" alt=""><span>SG<span>GX</span></span>
+      </a>
+      <a class="nav-link" href="#games">Games</a>
+      <button class="nav-link" id="about-open" aria-haspopup="dialog">About</button>
+      <button id="music" aria-pressed="false" aria-label="Arcade music">
+        <svg aria-hidden="true"><use href="#note"/></svg><span>Music</span> <b>Off</b>
+      </button>
+      <div class="lives" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="Stupid Games for GenX">
+      <div class="room" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1><img width="1320" height="715" src="assets/title.webp" alt="Stupid Games for GenX" fetchpriority="high"></h1>
+        <p>Your reflexes peaked in 1987. <strong>Prove us wrong.</strong></p>
+        <div class="actions">
+          <a href="#games" class="btn primary"><svg aria-hidden="true"><use href="#pad"/></svg>Browse games</a>
+          <button id="random" class="btn secondary" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#dice"/></svg>Surprise me</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap library" id="games" aria-labelledby="game-select" tabindex="-1">
+      <div class="bar">
+        <h2 id="game-select"><i class="stripes" aria-hidden="true"></i>Game select</h2>
+        <div class="filters" role="group" aria-label="Filter games">
+          <button data-filter="all" aria-pressed="true">All games</button>
+          <button data-filter="play" aria-pressed="false">Playable</button>
+          <button data-filter="preview" aria-pressed="false">Previews</button>
+        </div>
+      </div>
+      <div class="grid">
+        <article style="--accent:#ff71b4">
+          <a class="screen" href="assets/screens/ex-title.jpg" data-next="assets/screens/ex-suite.jpg"
+             data-caption="Evan in his hotel suite, in heart-print boxers, dreading another fruit basket." aria-label="The Joy of Ex screenshots">
+            <img src="assets/screens/ex-thumb.webp" alt="The Joy of Ex title screen with Evan clutching his phone and a cocktail.">
+          </a>
+          <div class="details">
+            <div class="genre">Point &amp; click <span>Adults only</span></div>
+            <h3>The Joy of Ex</h3>
+            <p>You’ve been divorced for nine days. Five hundred people are waiting for your marriage advice. Fix the dead mic. Or, hear us out, don’t.</p>
+            <div class="meta">
+              <time datetime="2026-12-13">Updated Dec 13, 2026</time>
+              <a class="btn launch" aria-label="Play The Joy of Ex" href="https://the-joy-of-ex.sdruckerfig2.chatgpt.site/">Play</a>
+            </div>
+          </div>
+        </article>
+        <article style="--accent:#53ede8">
+          <a class="screen" href="assets/screens/dusk-cockpit.jpg" data-next="assets/screens/dusk-rescue.jpg"
+             data-caption="A survivor lifts off the valley floor as the Kestrel’s shields take damage." aria-label="Dusk Vector screenshots">
+            <img src="assets/screens/dusk-thumb.webp" alt="Sunset over Vesper’s mountain range seen through the Kestrel’s cockpit.">
+          </a>
+          <div class="details">
+            <div class="genre">Search &amp; rescue</div>
+            <h3>Dusk Vector</h3>
+            <p>Three survivors are stranded in the mountains of Vesper. Fly in, track their beacons and pick them up. Apparently “call when you get there” was too much to ask.</p>
+            <div class="meta">
+              <time datetime="2026-12-12">Updated Dec 12, 2026</time>
+              <a class="btn launch" aria-label="Play Dusk Vector" href="https://sdruckerfig.github.io/DuskVector/play/">Play</a>
+            </div>
+          </div>
+        </article>
+        <article style="--accent:#ffcb46">
+          <a class="screen" href="assets/screens/battles-impact.jpg" data-next="assets/screens/battles-meridian.jpg"
+             data-caption="Approaching Meridian station with a ringed planet on the horizon." aria-label="Desperate Battles screenshots">
+            <img src="assets/screens/battles-thumb.webp" alt="An explosion lights up the forward view of a starfighter.">
+          </a>
+          <div class="details">
+            <div class="genre">Space combat</div>
+            <h3>Desperate Battles</h3>
+            <p>Five outposts are under siege. You have one ship and a clock that keeps ticking while you read the manual. Finally, a realistic middle-management simulator.</p>
+            <div class="meta">
+              <time datetime="2026-12-12">Updated Dec 12, 2026</time>
+              <a class="btn launch" aria-label="Play Desperate Battles" href="https://sdruckerfig.github.io/desperatebattles/play/">Play</a>
+            </div>
+          </div>
+        </article>
+        <article style="--accent:#b896ff">
+          <a class="screen" href="assets/screens/rapid-mission.webp" data-next="assets/screens/rapid-plan.jpg"
+             data-caption="Planning a turn against a rival cruiser in Deepspace Encounter." aria-label="Rapid Disassembly screenshots">
+            <img src="assets/screens/rapid-thumb.webp" loading="lazy" alt="A cruiser in orbit on the mission selection screen of Rapid Disassembly.">
+          </a>
+          <div class="details">
+            <div class="genre">Fleet tactics</div>
+            <h3>Rapid Disassembly</h3>
+            <p>Design a starship. Plot your moves. Watch both fleets carry out 16 seconds of orders at once. You spent longer naming your ship than it lasted.</p>
+            <div class="meta">
+              <time datetime="2026-12-11">Updated Dec 11, 2026</time>
+              <a class="btn launch" aria-label="Play Rapid Disassembly" href="https://rapid-disassembly.pages.dev/">Play</a>
+            </div>
+          </div>
+        </article>
+        <article style="--accent:#b0ed53">
+          <a class="screen" href="assets/screens/nuke-crew.webp" data-next="assets/screens/nuke-afterglow.webp"
+             data-caption="A contested patch of luminous Afterglow in the Glass Basin." aria-label="Nuke ’Em Till They Glow screenshots">
+            <img src="assets/screens/nuke-thumb.webp" loading="lazy" alt="Local 404 robots in hard hats on a construction site in the Glass Basin.">
+          </a>
+          <div class="details">
+            <div class="genre">Real-time strategy · Mac <span>Preview</span></div>
+            <h3>Nuke ’Em Till They Glow</h3>
+            <p>Three robot maintenance crews inherited a planet. Build a base, claim the glowing real estate and settle the first HOA dispute visible from space.</p>
+            <div class="meta">
+              <time datetime="2026-12-13">Updated Dec 13, 2026</time>
+              <a class="btn preview" aria-label="Preview Nuke ’Em Till They Glow" href="assets/screens/nuke-crew.webp">Preview</a>
+            </div>
+          </div>
+        </article>
+        <article style="--accent:#ff887e">
+          <a class="screen" href="assets/screens/dating-mic.jpg" data-next="assets/screens/dating-title.jpg"
+             data-caption="A table for two at Trattoria Luna on the Dating Simulator title screen." aria-label="Dating Simulator screenshots">
+            <img src="assets/screens/dating-thumb.webp" loading="lazy" alt="A dinner date in a neon-lit club with three ways to answer.">
+          </a>
+          <div class="details">
+            <div class="genre">Dating sim <span>Preview</span></div>
+            <h3>Dating Simulator</h3>
+            <p>Pick a date, try to flirt and explain why the waiter thinks it’s your tenth anniversary. You haven’t even decided whether to split an appetizer.</p>
+            <div class="meta">
+              <time datetime="2026-12-13">Updated Dec 13, 2026</time>
+              <a class="btn preview" aria-label="Preview Dating Simulator" href="assets/screens/dating-mic.jpg">Preview</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Lazy Dad Partners LLC</span>
+      <span class="signoff">Be home when the streetlights come on.</span>
+      <a href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="about" aria-labelledby="about-title">
+    <button class="close" aria-label="Close about"><svg><use href="#close"/></svg></button>
+    <img width="64" height="49" src="assets/alien.svg" alt="">
+    <h2 id="about-title">About the arcade</h2>
+    <p>We grew up drinking from the hose, riding in the way back of a station wagon and trusting a single quarter to last all afternoon.</p>
+    <p>Now we have the quarters. We’d like the afternoon back.</p>
+    <p>Lazy Dad Partners LLC made these games for anyone who remembers the smell of a pizza place with a good arcade. Pick <strong>Play</strong> to launch a free browser game or tap a screenshot for a closer look. <strong>Previews</strong> are a peek at what’s still in the garage.</p>
+    <button class="btn primary close-about">Got it, Dad</button>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="game-name">
+    <button class="close" aria-label="Close screenshots"><svg><use href="#close"/></svg></button>
+    <div class="genre"></div>
+    <h2 id="game-name"></h2>
+    <figure>
+      <img alt="" aria-hidden="true">
+      <figcaption role="status"></figcaption>
+    </figure>
+    <div class="controls">
+      <button class="prev" aria-label="Previous screenshot">‹</button>
+      <span class="counter" aria-live="polite"></span>
+      <button class="next" aria-label="Next screenshot">›</button>
+      <button class="reroll" aria-label="Pick another game" title="Pick another game"><svg><use href="#dice"/></svg></button>
+      <a class="btn launch">Play</a>
+      <span class="preview-note">Preview only</span>
+    </div>
+  </dialog>
+  <div class="sr" role="status" id="result"></div>
+</body>
+</html>
