@@ -9,6 +9,7 @@ domain = 'stupidgamesforgenx.com'
 home = f'https://{domain}/'
 launches = {
     'The Joy of Ex': 'https://the-joy-of-ex.sdruckerfig2.chatgpt.site/',
+    'ECHO SIX': 'https://sdruckerfig.github.io/HelicopterEchoSix/',
     'Dusk Vector': 'https://sdruckerfig.github.io/DuskVector/play/',
     'Desperate Battles': 'https://sdruckerfig.github.io/desperatebattles/play/',
     'Rapid Disassembly': 'https://rapid-disassembly.pages.dev/',
@@ -93,4 +94,5 @@ assert catalog.links == set(launches.values())
 for path in re.findall(r'url\(([^)]+)\)', (root / 'style.css').read_text()):
     asset(path)
 asset('assets/share.jpg')
-print('Verified domain, social metadata, six games, four public links, two previews, dates and local assets.')
+print(f'Verified domain, social metadata, {len(catalog.games)} games, {len(launches)} public links, '
+      f'{len(previews)} previews, dates and local assets.')

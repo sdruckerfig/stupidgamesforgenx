@@ -2,7 +2,7 @@
 
 [Visit the arcade](https://stupidgamesforgenx.com/)
 
-A static promotional site for six games by Lazy Dad Partners LLC. The four Play buttons open the public games directly. Nuke ’Em Till They Glow and Dating Simulator are screenshot previews only. The repo contains no game builds.
+A static promotional site for seven games by Lazy Dad Partners LLC. The five Play buttons open the public games directly. Nuke ’Em Till They Glow and Dating Simulator are screenshot previews only. The repo contains no game builds.
 
 ## Local preview
 
@@ -21,6 +21,6 @@ Each `article` in [index.html](index.html) contains the description, accent colo
 
 ## Credits
 
-Game screenshots come from the six projects. The Joy of Ex suite and Rapid Disassembly mission selector were captured with the OpenAI Browser plugin. The arcade illustration and lettering were generated with the built-in OpenAI image generator. See [art direction](ART.md) for the prompts. Font licenses for Jersey 10, Press Start 2P, Space Grotesk and Space Mono are included in [assets/fonts](assets/fonts).
+Game screenshots come from the seven projects. The Joy of Ex suite, ECHO SIX title screen and Rapid Disassembly mission selector were captured with the OpenAI Browser plugin. The arcade illustration and lettering were generated with the built-in OpenAI image generator. See [art direction](ART.md) for the prompts. Font licenses for Jersey 10, Press Start 2P, Space Grotesk and Space Mono are included in [assets/fonts](assets/fonts).
 
 © 2026 Lazy Dad Partners LLC

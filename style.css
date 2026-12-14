@@ -95,7 +95,13 @@ h2 { font:400 clamp(40px,3.55vw,58px)/1 Jersey,Impact,sans-serif; text-transform
 .filters button { color:var(--sub); padding:0 17px; border:1px solid transparent; font-size:13px; border-radius:5px; letter-spacing:.035em }
 .filters button:hover { color:white; background:#1e1935 }
 .filters [aria-pressed=true] { border-color:#ff4995; color:#ff65a4; background:#33112e }
-.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2vw,34px) }
+.grid { display:grid; gap:clamp(20px,2vw,34px) }
+@media(min-width:1051px){
+  /* Three across, then paired rows for the remaining games and previews. */
+  .grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .grid article { grid-column:span 2 }
+  .grid article:nth-child(n+4) { grid-column:span 3 }
+}
 article { display:flex; flex-direction:column; border:1px solid var(--edge); border-radius:12px; background:#15122c; transition:border-color .2s,transform .2s }
 article:hover, article:focus-within { border-color:var(--accent) }
 .screen { overflow:hidden; position:relative; border-radius:11px 11px 0 0; background:#211d34; aspect-ratio:16/9; border-bottom:1px solid var(--edge); cursor:zoom-in }
