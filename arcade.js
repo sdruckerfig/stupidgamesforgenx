@@ -28,7 +28,8 @@ function filterGames(filter) {
     const type = playable.includes(card) ? 'play' : 'preview';
     card.hidden = filter !== 'all' && type !== filter;
   }
-  status.textContent = cards.filter(card => !card.hidden).length + ' games shown';
+  const count = cards.filter(card => !card.hidden).length;
+  status.textContent = count + (count === 1 ? ' game shown' : ' games shown');
 }
 
 for (const button of filters) button.onclick = () => filterGames(button.dataset.filter);

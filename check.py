@@ -10,11 +10,12 @@ home = f'https://{domain}/'
 launches = {
     'The Joy of Ex': 'https://the-joy-of-ex.sdruckerfig2.chatgpt.site/',
     'ECHO SIX': 'https://sdruckerfig.github.io/HelicopterEchoSix/',
+    '50 Worst Dates': 'https://fifty-worst-dates.sdruckerfig2.chatgpt.site/',
     'Dusk Vector': 'https://sdruckerfig.github.io/DuskVector/play/',
     'Desperate Battles': 'https://sdruckerfig.github.io/desperatebattles/play/',
     'Rapid Disassembly': 'https://rapid-disassembly.pages.dev/',
 }
-previews = {'50 Worst Dates', 'Nuke ’Em Till They Glow'}
+previews = {'Nuke ’Em Till They Glow'}
 
 
 def asset(path):
@@ -95,4 +96,4 @@ for path in re.findall(r'url\(([^)]+)\)', (root / 'style.css').read_text()):
     asset(path)
 asset('assets/share.jpg')
 print(f'Verified domain, social metadata, {len(catalog.games)} games, {len(launches)} public links, '
-      f'{len(previews)} previews, dates and local assets.')
+      f'{len(previews)} preview, dates and local assets.')

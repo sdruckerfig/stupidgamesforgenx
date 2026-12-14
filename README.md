@@ -2,7 +2,7 @@
 
 [Visit the arcade](https://stupidgamesforgenx.com/)
 
-A static promotional site for seven games by Lazy Dad Partners LLC. The five Play buttons open the public games directly. Nuke ’Em Till They Glow and 50 Worst Dates are screenshot previews only. The repo contains no game builds.
+A static promotional site for seven games by Lazy Dad Partners LLC. The six Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow is a screenshot preview only. The repo contains no game builds.
 
 ## Local preview
 
@@ -10,7 +10,7 @@ Run `python3 -m http.server 8080 --bind 127.0.0.1` in the repo root, then visit 
 
 ## Updating a game
 
-Each `article` in [index.html](index.html) contains the description, accent color, date and links for one game. Use the latest project update in US Eastern time. Dates are editorial snapshots, based on the last project commit or, for 50 Worst Dates, the latest packaged build. They do not claim a deployment date.
+Each `article` in [index.html](index.html) contains the description, accent color, date and links for one game. Use the latest project update in US Eastern time. Dates are editorial snapshots based on the last project commit or published build.
 
 1. Update the visible date and the ISO value in the same `time` element.
 2. Set the screenshot link and its thumbnail, then set `data-next` for the second shot. Describe the images in the thumbnail alt text and `data-caption`. Use real game screenshots.

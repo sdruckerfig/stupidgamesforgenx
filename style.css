@@ -100,7 +100,7 @@ h2 { font:400 clamp(40px,3.55vw,58px)/1 Jersey,Impact,sans-serif; text-transform
   /* Three across, then paired rows for the remaining games and previews. */
   .grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
   .grid article { grid-column:span 2 }
-  .grid article:nth-child(n+4) { grid-column:span 3 }
+  .grid:not(:has(article[hidden])) article:nth-child(n+4) { grid-column:span 3 }
 }
 article { display:flex; flex-direction:column; border:1px solid var(--edge); border-radius:12px; background:#15122c; transition:border-color .2s,transform .2s }
 article:hover, article:focus-within { border-color:var(--accent) }
