@@ -14,7 +14,7 @@ launches = {
     'Desperate Battles': 'https://sdruckerfig.github.io/desperatebattles/play/',
     'Rapid Disassembly': 'https://rapid-disassembly.pages.dev/',
 }
-previews = {'Dating Simulator', 'Nuke ’Em Till They Glow'}
+previews = {'50 Worst Dates', 'Nuke ’Em Till They Glow'}
 
 
 def asset(path):
