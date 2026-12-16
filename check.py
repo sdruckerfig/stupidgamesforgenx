@@ -12,7 +12,7 @@ launches = {
     'The Joy of Ex': 'https://the-joy-of-ex.sdruckerfig2.chatgpt.site/',
     'ECHO SIX': 'https://sdruckerfig.github.io/HelicopterEchoSix/',
     '50 Worst Dates': 'https://fifty-worst-dates.sdruckerfig2.chatgpt.site/',
-    'Dusk Vector': 'https://sdruckerfig.github.io/DuskVector/play/',
+    'Mayday, Baby!': 'https://sdruckerfig.github.io/DuskVector/play/',
     'Desperate Battles': 'https://sdruckerfig.github.io/desperatebattles/play/',
     'Rapid Disassembly': 'https://rapid-disassembly.pages.dev/',
 }
@@ -22,7 +22,7 @@ scripts = json.loads((root / 'intros.json').read_text())
 
 def spoken_words(text):
     text = re.sub(r'\[[^\]]+\]', '', text.lower())
-    for digits, words in [('1987', 'nineteen eighty-seven'), ('50', 'fifty'), ('16', 'sixteen')]:
+    for digits, words in [('1987', 'nineteen eighty-seven'), ('50', 'fifty'), ('16', 'sixteen'), ('12', 'twelve')]:
         text = text.replace(digits, words)
     return re.sub('[^a-z0-9]', '', text)
 
