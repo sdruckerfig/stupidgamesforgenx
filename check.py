@@ -12,7 +12,7 @@ launches = {
     'The Joy of Ex': 'https://the-joy-of-ex.sdruckerfig2.chatgpt.site/',
     'ECHO SIX': 'https://sdruckerfig.github.io/HelicopterEchoSix/',
     '50 Worst Dates': 'https://fifty-worst-dates.sdruckerfig2.chatgpt.site/',
-    'Mayday, Baby!': 'https://sdruckerfig.github.io/DuskVector/play/',
+    'Mayday, Baby!': 'https://sdruckerfig.github.io/HornyAlienAttack/play/',
     'Desperate Battles': 'https://sdruckerfig.github.io/desperatebattles/play/',
     'Rapid Disassembly': 'https://rapid-disassembly.pages.dev/',
 }
