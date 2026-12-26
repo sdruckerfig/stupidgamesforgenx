@@ -2,7 +2,7 @@
 
 [Visit the arcade](https://stupidgamesforgenx.com/)
 
-A static promotional site for seven games by Lazy Dad Partners LLC. The six Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow is a screenshot preview only. The repo contains no game builds.
+A static promotional site for nine games by Lazy Dad Partners LLC. Horny Alien Attack! is the featured game at Release 1.0, with a link to [the iPhone and iPad app](https://apps.apple.com/us/app/horny-alien-attack-mobile/id6849818632). The seven Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow and Let’s Play Global Thermonuclear War are screenshot previews only. The repo contains no game builds.
 
 ## Local preview
 
@@ -15,7 +15,9 @@ Each `article` in [index.html](index.html) contains the description, accent colo
 1. Update the visible date and the ISO value in the same `time` element.
 2. Set the screenshot link and its thumbnail, then set `data-next` for the second shot. Describe the images in the thumbnail alt text and `data-caption`. Use real game screenshots.
 3. A public game has a `.launch` link. A preview has a `.preview` link to its first screenshot. Never include private build URLs, credentials or unpublished binaries. The filter and random picker derive eligibility from the launch links.
-4. Run `python3 check.py`, `node --check arcade.js` and `node --check music.js`. Exercise the galleries with arrow keys and Escape at phone and desktop widths before pushing.
+4. Set the `.status` label. Every game is an Alpha except the featured release and anything marked Coming soon. List those exceptions in `statuses` in [check.py](check.py).
+5. The `.app` panel describes the version that is live on the App Store. Check its city count, features and price against the listing after each app release.
+6. Run `python3 check.py`, `node --check arcade.js` and `node --check music.js`. Exercise the galleries with arrow keys and Escape at phone and desktop widths before pushing.
 
 [arcade.js](arcade.js) controls the dialogs, filters, random selection, narration and music switch. [music.js](music.js) synthesizes an original tune, “Past Curfew,” after the listener opts in. [style.css](style.css) includes the responsive layouts, motion preferences and local font faces.
 
@@ -29,8 +31,10 @@ Daniel and Lily read the [scripts](intros.json) in ElevenLabs v4. Keep the scrip
 2. To replace that clip, install FFmpeg and provide `ELEVENLABS_API_KEY` through the shell environment. Keep credentials outside the site directory. Run `python3 record.py dates --record` to spend ElevenLabs credits for that one clip.
 3. Review the new MP3, run `python3 check.py` and test Listen, Stop and the music switch before publishing.
 
+Monstrous Destruction and Let’s Play Global Thermonuclear War have scripts (`monstrous` and `thermonuclear`) but no clips yet. After recording one, add `data-intro="assets/intros/<name>.mp3"` to its card’s `.intro` and remove it from `unrecorded` in [check.py](check.py). The Horny Alien Attack! clip was trimmed from a longer recording to match its script.
+
 ## Credits
 
-Game screenshots come from the seven projects. The Joy of Ex suite, ECHO SIX title screen and Rapid Disassembly mission selector were captured with the OpenAI Browser plugin. The arcade illustration and lettering were generated with the built-in OpenAI image generator. See [art direction](ART.md) for the prompts. Font licenses for Jersey 10, Press Start 2P, Space Grotesk and Space Mono are included in [assets/fonts](assets/fonts).
+Game screenshots come from the nine projects. The Joy of Ex suite, ECHO SIX title screen and Rapid Disassembly mission selector were captured with the OpenAI Browser plugin. The arcade illustration and lettering were generated with the built-in OpenAI image generator. See [art direction](ART.md) for the prompts. Font licenses for Jersey 10, Press Start 2P, Space Grotesk and Space Mono are included in [assets/fonts](assets/fonts).
 
 © 2026 Lazy Dad Partners LLC

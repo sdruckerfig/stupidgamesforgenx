@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08071b">
   <title>Stupid Games for GenX — Lazy Dad Partners LLC</title>
-  <meta name="description" content="Your reflexes peaked in 1987. Prove us wrong. Play six free browser games and sneak a look at one more from Lazy Dad Partners LLC.">
+  <meta name="description" content="Your reflexes peaked in 1987. Prove us wrong. Play seven free browser games, take Horny Alien Attack! with you on iPhone and iPad, and peek at two more from Lazy Dad Partners LLC.">
+  <meta name="apple-itunes-app" content="app-id=6849818632">
   <meta property="og:title" content="Stupid Games for GenX">
   <meta property="og:description" content="Your reflexes peaked in 1987. Prove us wrong.">
   <meta property="og:type" content="website">
@@ -16,8 +17,8 @@
   <link rel="preload" as="image" href="assets/basement.webp">
   <link rel="preload" as="image" href="assets/title.webp">
   <link rel="preload" as="font" href="assets/fonts/space-grotesk.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=voice1">
-  <script type="module" src="arcade.js?v=voice1"></script>
+  <link rel="stylesheet" href="style.css?v=release1">
+  <script type="module" src="arcade.js?v=release1"></script>
 </head>
 <body id="top">
   <a class="skip" href="#games">Skip to games</a>
@@ -46,6 +47,9 @@
     </symbol>
     <symbol id="play" viewBox="0 0 12 14">
       <path d="M1 0h2v1h2v2h2v1h2v2h2v2H9v2H7v1H5v2H3v1H1z"/>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 12 18">
+      <path d="M2 0h8v1h1v1h1v14h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1zm0 3v10h8V3zm3 12v1h2v-1z" fill-rule="evenodd"/>
     </symbol>
     <symbol id="up" viewBox="0 0 16 16">
       <path d="M7 1h2v2h2v2h2v2h2v2h-3V8h-2V6H9v9H7V6H6v2H4v1H1V7h2V5h2V3h2z"/>
@@ -91,12 +95,57 @@
         </div>
       </div>
       <div class="grid">
+        <article id="horny-alien-attack" class="featured" style="--accent:#53ede8">
+          <a class="screen" href="assets/screens/alien-nyc.jpg" data-next="assets/screens/alien-vegas.jpg"
+             data-caption="Over Las Vegas in the browser version, a giant eye on the Sphere follows the Kestrel." aria-label="Horny Alien Attack! screenshots">
+            <img src="assets/screens/alien-thumb.webp" alt="The Kestrel flies past the Statue of Liberty at sunset in the browser version as smoke rises over Manhattan.">
+          </a>
+          <div class="details">
+            <span class="status">Featured · Release 1.0</span>
+            <div class="genre">Search &amp; rescue</div>
+            <div class="intro" data-intro="assets/intros/horny-alien-attack.mp3">
+              <h3>Horny Alien Attack!</h3>
+            </div>
+            <p>Airlift survivors or land and fight on foot. To the aliens, your distress signal is a mating call.</p>
+            <div class="meta">
+              <time datetime="2026-12-25">Updated Dec 25, 2026</time>
+              <a class="btn launch" aria-label="Play Horny Alien Attack! free in your browser" href="https://sdruckerfig.github.io/HornyAlienAttack/play/">Play free in browser</a>
+            </div>
+          </div>
+          <div class="app">
+            <img src="assets/screens/alien-iphone.webp" width="1000" height="460" alt="The iPhone app’s cockpit controls below a sunset view of the Golden Gate Bridge.">
+            <div>
+              <h4>Now on iPhone and iPad</h4>
+              <p>The native app brings better performance and 24 cities, up from 15 in the browser. It adds six special ops, a pilot career and offline play.</p>
+            </div>
+            <a class="btn store" href="https://apps.apple.com/us/app/horny-alien-attack-mobile/id6849818632"><svg aria-hidden="true"><use href="#phone"/></svg>App Store · $2.99</a>
+          </div>
+        </article>
+        <article style="--accent:#ff8a5c">
+          <a class="screen" href="assets/screens/monstrous-riptusk.jpg" data-next="assets/screens/monstrous-bridge.jpg"
+             data-caption="Riptusk brings down a tower of the Brooklyn Bridge." aria-label="Monstrous Destruction screenshots">
+            <img src="assets/screens/monstrous-thumb.webp" alt="Riptusk, a tusked sea monster, wades toward Pier 17 in Lower Manhattan.">
+          </a>
+          <div class="details">
+            <span class="status">Alpha</span>
+            <div class="genre">Giant monsters · Desktop</div>
+            <div class="intro">
+              <h3>Monstrous Destruction</h3>
+            </div>
+            <p>Pick one of four giants and take five minutes to wreck a waterfront. Eat a pedestrian to heal. Then no swimming for thirty minutes.</p>
+            <div class="meta">
+              <time datetime="2026-12-25">Updated Dec 25, 2026</time>
+              <a class="btn launch" aria-label="Play Monstrous Destruction" href="https://sdruckerfig.github.io/monstrousdestruction/">Play</a>
+            </div>
+          </div>
+        </article>
         <article style="--accent:#ff71b4">
           <a class="screen" href="assets/screens/ex-title.jpg" data-next="assets/screens/ex-suite.jpg"
              data-caption="Evan in his hotel suite, in heart-print boxers, dreading another fruit basket." aria-label="The Joy of Ex screenshots">
             <img src="assets/screens/ex-thumb.webp" alt="The Joy of Ex title screen with Evan clutching his phone and a cocktail.">
           </a>
           <div class="details">
+            <span class="status">Alpha</span>
             <div class="genre">Point &amp; click <span>Adults only</span></div>
             <div class="intro" data-intro="assets/intros/ex.mp3">
               <h3>The Joy of Ex</h3>
@@ -114,6 +163,7 @@
             <img src="assets/screens/echo-thumb.webp" alt="The Vesper X6 helicopter in a storm-lit hangar on the ECHO SIX title screen.">
           </a>
           <div class="details">
+            <span class="status">Alpha</span>
             <div class="genre">Helicopter arcade</div>
             <div class="intro" data-intro="assets/intros/echo.mp3">
               <h3>ECHO SIX</h3>
@@ -131,6 +181,7 @@
             <img src="assets/screens/50-worst-dates-thumb.webp" alt="Maya smiles beside a burning bouquet on the 50 Worst Dates title screen.">
           </a>
           <div class="details">
+            <span class="status">Alpha</span>
             <div class="genre">Dating sim</div>
             <div class="intro" data-intro="assets/intros/dates.mp3">
               <h3>50 Worst Dates</h3>
@@ -142,29 +193,13 @@
             </div>
           </div>
         </article>
-        <article id="horny-alien-attack" style="--accent:#53ede8">
-          <a class="screen" href="assets/screens/mayday-nyc.jpg" data-next="assets/screens/mayday-vesper.jpg"
-             data-caption="The Kestrel banks over Vesper’s mountains beneath a ringed planet." aria-label="Horny Alien Attack! screenshots">
-            <img src="assets/screens/mayday-thumb.webp" alt="The Kestrel flies past the Statue of Liberty as smoke rises over Manhattan.">
-          </a>
-          <div class="details">
-            <div class="genre">Search &amp; rescue · 14 missions</div>
-            <div class="intro" data-intro="assets/intros/horny-alien-attack.mp3">
-              <h3>Horny Alien Attack!</h3>
-            </div>
-            <p>Fly the Kestrel over 13 cities and Vesper’s mountains. Airlift survivors or land and fight on foot. To the aliens, your distress signal is a mating call.</p>
-            <div class="meta">
-              <time datetime="2026-12-17">Updated Dec 17, 2026</time>
-              <a class="btn launch" aria-label="Play Horny Alien Attack!" href="https://sdruckerfig.github.io/HornyAlienAttack/play/">Play</a>
-            </div>
-          </div>
-        </article>
         <article style="--accent:#ffcb46">
           <a class="screen" href="assets/screens/battles-impact.jpg" data-next="assets/screens/battles-meridian.jpg"
              data-caption="Approaching Meridian station with a ringed planet on the horizon." aria-label="Desperate Battles screenshots">
             <img src="assets/screens/battles-thumb.webp" alt="An explosion lights up the forward view of a starfighter.">
           </a>
           <div class="details">
+            <span class="status">Alpha</span>
             <div class="genre">Space combat</div>
             <div class="intro" data-intro="assets/intros/battles.mp3">
               <h3>Desperate Battles</h3>
@@ -182,6 +217,7 @@
             <img src="assets/screens/rapid-thumb.webp" loading="lazy" alt="A cruiser in orbit on the mission selection screen of Rapid Disassembly.">
           </a>
           <div class="details">
+            <span class="status">Alpha</span>
             <div class="genre">Fleet tactics</div>
             <div class="intro" data-intro="assets/intros/rapid.mp3">
               <h3>Rapid Disassembly</h3>
@@ -199,7 +235,8 @@
             <img src="assets/screens/nuke-thumb.webp" loading="lazy" alt="Local 404 robots in hard hats on a construction site in the Glass Basin.">
           </a>
           <div class="details">
-            <div class="genre">Real-time strategy · Mac <span>Preview</span></div>
+            <span class="status">Alpha</span>
+            <div class="genre">Real-time strategy · Mac</div>
             <div class="intro" data-intro="assets/intros/nuke.mp3">
               <h3>Nuke ’Em Till They Glow</h3>
             </div>
@@ -207,6 +244,24 @@
             <div class="meta">
               <time datetime="2026-12-13">Updated Dec 13, 2026</time>
               <a class="btn preview" aria-label="Preview Nuke ’Em Till They Glow" href="assets/screens/nuke-crew.webp">Preview</a>
+            </div>
+          </div>
+        </article>
+        <article style="--accent:#ffc37a">
+          <a class="screen" href="assets/screens/thermonuclear-title.jpg" data-next="assets/screens/thermonuclear-seats.jpg"
+             data-caption="Choose a seat. Nine belong to countries. The tenth is called The Device." aria-label="Let’s Play Global Thermonuclear War screenshots">
+            <img src="assets/screens/thermonuclear-thumb.webp" loading="lazy" alt="City lights on a dark Earth beside a running count of the world’s population on the title screen.">
+          </a>
+          <div class="details">
+            <span class="status">Coming soon</span>
+            <div class="genre">Crisis simulation <span>Adults only</span></div>
+            <div class="intro">
+              <h3>Let’s Play Global Thermonuclear War</h3>
+            </div>
+            <p>The reports conflict, the hotline is slow and eight billion people are counting on you. We grew up dreading this phone call. Now you get to answer it.</p>
+            <div class="meta">
+              <time datetime="2026-12-25">Updated Dec 25, 2026</time>
+              <a class="btn preview" aria-label="Preview Let’s Play Global Thermonuclear War" href="assets/screens/thermonuclear-title.jpg">Preview</a>
             </div>
           </div>
         </article>
@@ -226,7 +281,7 @@
     <h2 id="about-title">About the arcade</h2>
     <p>We grew up drinking from the hose, riding in the way back of a station wagon and trusting a single quarter to last all afternoon.</p>
     <p>Now we have the quarters. We’d like the afternoon back.</p>
-    <p>Lazy Dad Partners LLC made these games for anyone who remembers the smell of a pizza place with a good arcade. Pick <strong>Play</strong> to launch a free browser game or tap a screenshot for a closer look. <strong>Previews</strong> are a peek at what’s still in the garage.</p>
+    <p>Lazy Dad Partners LLC made these games for anyone who remembers the smell of a pizza place with a good arcade. Pick <strong>Play</strong> to launch a free browser game or tap a screenshot for a closer look. <strong>Alpha</strong> means it’s still up on blocks, so expect a few loose bolts. <strong>Previews</strong> are a peek at what’s still in the garage.</p>
     <button class="btn primary close-about">Got it, Dad</button>
   </dialog>
   <dialog id="gallery" aria-labelledby="game-name">

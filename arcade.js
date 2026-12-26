@@ -1,4 +1,4 @@
-import { duckMusic, setMusic } from './music.js?v=voice1';
+import { duckMusic, setMusic } from './music.js?v=release1';
 
 const cards = [...document.querySelectorAll('article')];
 const playable = cards.filter(card => card.querySelector('.launch'));
@@ -140,7 +140,8 @@ function openGallery(card, random = false) {
   const launch = card.querySelector('.launch');
   gallery.style.setProperty('--accent', card.style.getPropertyValue('--accent'));
   const genre = card.querySelector('.genre');
-  gallery.querySelector('.genre').textContent = launch ? genre.textContent : genre.firstChild.textContent;
+  const release = card.querySelector('.status').textContent;
+  gallery.querySelector('.genre').textContent = release + ' · ' + genre.textContent;
   const title = card.querySelector('h3').textContent;
   gallery.querySelector('h2').textContent = title;
   play.hidden = !launch;
@@ -150,7 +151,9 @@ function openGallery(card, random = false) {
     play.setAttribute('aria-label', 'Play ' + title);
   }
   reroll.hidden = !random;
-  gallery.querySelector('.preview-note').hidden = !!launch;
+  const note = gallery.querySelector('.preview-note');
+  note.hidden = !!launch;
+  note.textContent = release === 'Coming soon' ? release : 'Preview only';
   showFrame(0);
   if (!gallery.open) gallery.showModal();
 }

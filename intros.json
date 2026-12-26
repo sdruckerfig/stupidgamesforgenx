@@ -17,7 +17,7 @@
   },
   "horny-alien-attack": {
     "voice": "Lily",
-    "text": "[deadpan] Horny Alien Attack! [short pause] Fly the Kestrel over thirteen cities and Vesper’s mountains. Airlift survivors or land and fight on foot. [short pause] [dryly] To the aliens, your distress signal is a mating call."
+    "text": "[deadpan] Horny Alien Attack! [short pause] Airlift survivors or land and fight on foot. [short pause] [dryly] To the aliens, your distress signal is a mating call."
   },
   "battles": {
     "voice": "Daniel",
@@ -30,5 +30,13 @@
   "nuke": {
     "voice": "Daniel",
     "text": "[deadpan] Nuke ’Em Till They Glow. [short pause] Three robot maintenance crews inherited a planet. Build a base, claim the glowing real estate, and settle the first [dryly] H O A dispute visible from space."
+  },
+  "monstrous": {
+    "voice": "Daniel",
+    "text": "[deadpan] Monstrous Destruction. [short pause] Pick one of four giants and take five minutes to wreck a waterfront. Eat a pedestrian to heal. [short pause] [dryly] Then no swimming for thirty minutes."
+  },
+  "thermonuclear": {
+    "voice": "Lily",
+    "text": "[deadpan] Let’s Play Global Thermonuclear War. [short pause] The reports conflict, the hotline is slow, and eight billion people are counting on you. We grew up dreading this phone call. [short pause] [dryly] Now you get to answer it."
   }
 }

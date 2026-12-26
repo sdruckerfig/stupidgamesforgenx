@@ -111,13 +111,28 @@ h2 { font:400 clamp(40px,3.55vw,58px)/1 Jersey,Impact,sans-serif; text-transform
 .filters [aria-pressed=true] { border-color:#ff4995; color:#ff65a4; background:#33112e }
 .grid { display:grid; gap:clamp(20px,2vw,34px) }
 @media(min-width:1051px){
-  /* Three across, then paired rows for the remaining games and previews. */
+  /* The featured game, two rows of three playable games, then a pair of previews. */
   .grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
   .grid article { grid-column:span 2 }
-  .grid:not(:has(article[hidden])) article:nth-child(n+4) { grid-column:span 3 }
+  .grid article:has(.preview) { grid-column:span 3 }
+  .grid .featured { grid-column:1/-1; display:grid; grid-template-columns:58% 1fr }
+  /* At least 16:9, and as tall as the text beside it. */
+  .featured .screen { aspect-ratio:auto; border-radius:11px 0 0; border-right:1px solid var(--edge) }
+  .featured .screen::before { content:""; display:block; padding-top:56.25% }
+  .featured .screen img { position:absolute; inset:0 }
+  .featured .details { padding:clamp(24px,2.4vw,38px); border-bottom:1px solid var(--edge) }
+  .featured h3 { font-size:clamp(32px,2.9vw,44px) }
+  .featured .details p { font-size:clamp(18px,1.55vw,24px); line-height:1.4 }
 }
-article { display:flex; flex-direction:column; border:1px solid var(--edge); border-radius:12px; background:#15122c; transition:border-color .2s,transform .2s }
+article { position:relative; display:flex; flex-direction:column; border:1px solid var(--edge); border-radius:12px; background:#15122c; transition:border-color .2s,transform .2s }
 article:hover, article:focus-within { border-color:var(--accent) }
+.featured { border-color:color-mix(in srgb,var(--accent) 55%,var(--edge)) }
+.status {
+  position:absolute; top:12px; right:12px; z-index:1; pointer-events:none; padding:6px 9px; border-radius:4px;
+  font:700 12px/1.25 Mono,monospace; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--accent); background:#09071be6; border:1px solid currentColor;
+}
+.featured .status { right:auto; left:12px; color:#150d25; background:var(--accent); border-color:transparent }
 .screen { overflow:hidden; position:relative; border-radius:11px 11px 0 0; background:#211d34; aspect-ratio:16/9; border-bottom:1px solid var(--edge); cursor:zoom-in }
 .screen img { width:100%; height:100%; object-fit:cover; transition:transform .35s ease; color:#d0c9e8 }
 .screen:hover img { transform:scale(1.04) }
@@ -129,6 +144,14 @@ article:hover, article:focus-within { border-color:var(--accent) }
 .details .intro { margin:6px 0 10px }
 h3 { font-size:clamp(24px,2.07vw,33px); letter-spacing:-.04em; line-height:1.1; text-wrap:balance }
 .details p { font-size:clamp(16px,1.16vw,19px); color:#d3cfe5; margin-bottom:24px }
+.app { grid-column:1/-1; display:flex; align-items:center; gap:clamp(18px,2.4vw,38px); padding:clamp(18px,1.65vw,27px); background:#53ede812; border-radius:0 0 11px 11px }
+.app img { width:clamp(210px,21vw,290px); height:auto; flex:none; border-radius:14px; border:3px solid #050410; outline:1px solid #ffffff3d }
+.app > div { flex:1 }
+.app p { max-width:62ch; color:#d3cfe5; font-size:clamp(16px,1.16vw,19px) }
+h4 { margin:0 0 6px; font-size:clamp(21px,1.7vw,27px); line-height:1.2; letter-spacing:-.03em }
+.store { background:var(--accent); color:#08071b; box-shadow:0 3px #1d8f97 }
+.store:hover { background:#9afaf5 }
+.store svg { width:14px; height:21px }
 .meta { display:flex; align-items:center; margin-top:auto; justify-content:space-between; padding-top:18px; border-top:1px solid #ffffff1c; gap:8px; flex-wrap:wrap }
 time { color:var(--sub); font-size:14px }
 .meta .btn, .controls .btn { padding:0 18px; min-height:44px; font-size:14px; border-radius:5px }
@@ -178,6 +201,7 @@ figure.busy { background:linear-gradient(#0c0a1f,#211e3c) }
 }
 @media(max-width:1050px){
   .grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .featured { grid-column:1/-1 }
   h1 { width:41vw }
   .hero .wrap { min-height:430px }
   .room { background-position:29% center }
@@ -219,6 +243,8 @@ figure.busy { background:linear-gradient(#0c0a1f,#211e3c) }
   .filters button { font-size:12px }
   .grid { grid-template-columns:1fr; gap:26px }
   .details { padding:22px }
+  .app { flex-direction:column; align-items:stretch; padding:22px }
+  .app img { width:100% }
   h3 { font-size:27px }
   footer .wrap { flex-wrap:wrap; gap:6px; padding:20px 0; font-size:13px }
   footer a { font-size:12px }
@@ -230,7 +256,7 @@ figure.busy { background:linear-gradient(#0c0a1f,#211e3c) }
   .controls { gap:7px }
   .controls .btn { padding-inline:12px }
   .genre { letter-spacing:.06em }
-  .details { padding:18px }
+  .details, .app { padding:18px }
   .meta .btn { padding-inline:13px }
   .counter { font-size:12px }
   .preview-note { font-size:13px }
@@ -241,7 +267,7 @@ figure.busy { background:linear-gradient(#0c0a1f,#211e3c) }
   .brand img { width:29px }
   .nav-link, #music { font-size:11px }
   .filters button { padding:0 9px; font-size:11px }
-  .details { padding:16px }
+  .details, .app { padding:16px }
   .genre { font-size:11px; gap:7px }
   .listen { min-width:76px; font-size:11px; gap:4px }
   h3 { font-size:24px }
