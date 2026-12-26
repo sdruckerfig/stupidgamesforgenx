@@ -2,7 +2,7 @@
 
 [Visit the arcade](https://stupidgamesforgenx.com/)
 
-A static promotional site for nine games by Lazy Dad Partners LLC. Horny Alien Attack! is the featured game at Release 1.0, with a link to [the iPhone and iPad app](https://apps.apple.com/us/app/horny-alien-attack-mobile/id6849818632). The seven Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow and Let’s Play Global Thermonuclear War are screenshot previews only. The repo contains no game builds.
+A static promotional site for nine games by Drucker Dataworks, Inc. Horny Alien Attack! is the featured game at Release 1.0, with a link to [the iPhone and iPad app](https://apps.apple.com/us/app/horny-alien-attack-mobile/id6849818632). The seven Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow and Let’s Play Global Thermonuclear War are screenshot previews only. The repo contains no game builds.
 
 ## Local preview
 
