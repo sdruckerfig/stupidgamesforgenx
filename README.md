@@ -31,10 +31,10 @@ Daniel and Lily read the [scripts](intros.json) in ElevenLabs v4. Keep the scrip
 2. To replace that clip, install FFmpeg and provide `ELEVENLABS_API_KEY` through the shell environment. Keep credentials outside the site directory. Run `python3 record.py dates --record` to spend ElevenLabs credits for that one clip.
 3. Review the new MP3, run `python3 check.py` and test Listen, Stop and the music switch before publishing.
 
-Monstrous Destruction and Let’s Play Global Thermonuclear War have scripts (`monstrous` and `thermonuclear`) but no clips yet. After recording one, add `data-intro="assets/intros/<name>.mp3"` to its card’s `.intro` and remove it from `unrecorded` in [check.py](check.py). The Horny Alien Attack! clip was trimmed from a longer recording to match its script.
+The Horny Alien Attack! clip was trimmed from a longer recording to match its script.
 
 ## Credits
 
 Game screenshots come from the nine projects. The Joy of Ex suite, ECHO SIX title screen and Rapid Disassembly mission selector were captured with the OpenAI Browser plugin. The arcade illustration and lettering were generated with the built-in OpenAI image generator. See [art direction](ART.md) for the prompts. Font licenses for Jersey 10, Press Start 2P, Space Grotesk and Space Mono are included in [assets/fonts](assets/fonts).
 
-© 2026 Lazy Dad Partners LLC
+© 2026 Drucker Dataworks, Inc.

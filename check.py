@@ -24,8 +24,6 @@ statuses = {
     'Horny Alien Attack!': 'Featured · Release 1.0',
     'Let’s Play Global Thermonuclear War': 'Coming soon',
 }
-# Scripts without a clip yet. Their cards have no data-intro and show no Listen button.
-unrecorded = {'Monstrous Destruction': 'monstrous', 'Let’s Play Global Thermonuclear War': 'thermonuclear'}
 scripts = json.loads((root / 'intros.json').read_text())
 
 
@@ -68,7 +66,6 @@ class Catalog(HTMLParser):
                 asset(path.split('?')[0])
         if tag == 'article':
             self.card = {}
-            self.copy = ''
         if tag == 'img' and self.field == 'h1':
             self.heading = a['alt']
         if 'data-intro' in a:
@@ -97,7 +94,7 @@ class Catalog(HTMLParser):
             self.card.setdefault('thumbnail', a['src'])
 
     def handle_data(self, value):
-        if self.field == 'p' and (self.intro or self.card):
+        if self.field == 'p' and self.intro:
             self.copy += value
         elif self.field in ('h3', 'time', 'status'):
             self.card[self.field] = value
@@ -119,9 +116,6 @@ class Catalog(HTMLParser):
         self.games.add(title)
         assert card['status'] == statuses.get(title, 'Alpha'), title
         assert card.get('store') == (app_store if title == 'Horny Alien Attack!' else None), title
-        if title in unrecorded:
-            script = scripts[unrecorded[title]]['text']
-            assert spoken_words(title + self.copy) == spoken_words(script), f'Check narration for {title}'
         assert card['time'] == card['when'].strftime('Updated %b %d, %Y'), title
         paths = {card['screen'], card['next'], card['thumbnail']}
         assert len(paths) == 3 and all(p.startswith('assets/screens/') for p in paths)
@@ -137,12 +131,11 @@ assert (root / 'CNAME').read_text().strip() == domain, 'Unexpected Pages domain'
 assert catalog.canonical == [home], 'Expected exactly one canonical URL'
 assert catalog.social == {'og:url': home, 'og:image': home + 'assets/share.jpg'}
 assert catalog.games == set(launches) | previews
-assert not catalog.intros & set(unrecorded.values())
-assert catalog.intros | set(unrecorded.values()) == set(scripts) and len(scripts) == len(catalog.games) + 1
+assert catalog.intros == set(scripts) and len(scripts) == len(catalog.games) + 1
 assert catalog.links == {app_store, *launches.values()}
 for path in re.findall(r'url\(([^)]+)\)', (root / 'style.css').read_text()):
     asset(path)
 asset('assets/share.jpg')
 print(f'Verified domain, social metadata, {len(catalog.games)} games, {len(launches)} public links, '
-      f'{len(previews)} previews, {len(catalog.intros)} narrated intros, {len(unrecorded)} scripts to record, '
+      f'{len(previews)} previews, {len(scripts)} narrated intros, '
       'release labels, dates and local assets.')
