@@ -10,7 +10,7 @@ domain = 'stupidgamesforgenx.com'
 home = f'https://{domain}/'
 app_store = 'https://apps.apple.com/us/app/horny-alien-attack-mobile/id6849818632'
 launches = {
-    'Monstrous Destruction': 'https://sdruckerfig.github.io/monstrousdestruction/',
+    'Angry Monsters on a High Protein Diet': 'https://sdruckerfig.github.io/monstrousdestruction/',
     'The Joy of Ex': 'https://the-joy-of-ex.sdruckerfig2.chatgpt.site/',
     'ECHO SIX': 'https://sdruckerfig.github.io/HelicopterEchoSix/',
     '50 Worst Dates': 'https://fifty-worst-dates.sdruckerfig2.chatgpt.site/',
@@ -22,6 +22,7 @@ previews = {'Nuke ’Em Till They Glow', 'Let’s Play Global Thermonuclear War'
 # Every other game is an Alpha.
 statuses = {
     'Horny Alien Attack!': 'Featured · Release 1.0',
+    'Angry Monsters on a High Protein Diet': 'Beta',
     'Let’s Play Global Thermonuclear War': 'Coming soon',
 }
 scripts = json.loads((root / 'intros.json').read_text())

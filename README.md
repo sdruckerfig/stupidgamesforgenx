@@ -15,7 +15,7 @@ Each `article` in [index.html](index.html) contains the description, accent colo
 1. Update the visible date and the ISO value in the same `time` element.
 2. Set the screenshot link and its thumbnail, then set `data-next` for the second shot. Describe the images in the thumbnail alt text and `data-caption`. Use real game screenshots.
 3. A public game has a `.launch` link. A preview has a `.preview` link to its first screenshot. Never include private build URLs, credentials or unpublished binaries. The filter and random picker derive eligibility from the launch links.
-4. Set the `.status` label. Every game is an Alpha except the featured release and anything marked Coming soon. List those exceptions in `statuses` in [check.py](check.py).
+4. Set the `.status` label. Every game is an Alpha except the featured release, the Beta (Angry Monsters on a High Protein Diet) and anything marked Coming soon. List those exceptions in `statuses` in [check.py](check.py).
 5. The `.app` panel describes the version that is live on the App Store. Check its city count, features and price against the listing after each app release.
 6. Run `python3 check.py`, `node --check arcade.js` and `node --check music.js`. Exercise the galleries with arrow keys and Escape at phone and desktop widths before pushing.
 
