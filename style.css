@@ -111,16 +111,18 @@ h2 { font:400 clamp(40px,3.55vw,58px)/1 Jersey,Impact,sans-serif; text-transform
 .filters [aria-pressed=true] { border-color:#ff4995; color:#ff65a4; background:#33112e }
 .grid { display:grid; gap:clamp(20px,2vw,34px) }
 @media(min-width:1051px){
-  /* The featured game, two rows of three playable games, then a pair of previews. */
+  /* Two featured games, playable games in rows of two and three, then a pair of previews. */
   .grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
   .grid article { grid-column:span 2 }
-  .grid article:has(.preview) { grid-column:span 3 }
+  .grid article:has(.preview), .grid article:not(.featured):nth-child(-n+4) { grid-column:span 3 }
   .grid .featured { grid-column:1/-1; display:grid; grid-template-columns:58% 1fr }
   /* At least 16:9, and as tall as the text beside it. */
-  .featured .screen { aspect-ratio:auto; border-radius:11px 0 0; border-right:1px solid var(--edge) }
+  .featured .screen { aspect-ratio:auto; border-radius:11px 0 0 11px; border-width:0 1px 0 0; border-style:solid; border-color:var(--edge) }
+  .featured:has(.app) .screen { border-bottom-left-radius:0 }
+  .featured .app { border-top:1px solid var(--edge) }
   .featured .screen::before { content:""; display:block; padding-top:56.25% }
   .featured .screen img { position:absolute; inset:0 }
-  .featured .details { padding:clamp(24px,2.4vw,38px); border-bottom:1px solid var(--edge) }
+  .featured .details { padding:clamp(24px,2.4vw,38px) }
   .featured h3 { font-size:clamp(32px,2.9vw,44px) }
   .featured .details p { font-size:clamp(18px,1.55vw,24px); line-height:1.4 }
 }
@@ -210,6 +212,15 @@ figure.busy { background:linear-gradient(#0c0a1f,#211e3c) }
   .hero strong { white-space:nowrap }
   .actions { gap:12px }
   .actions .btn { padding-inline:15px; min-height:48px; font-size:13px }
+}
+@media(min-width:741px) and (max-width:1050px){
+  /* An odd card out fills its row instead of leaving a gap, whatever the filter shows. */
+  article:nth-child(odd of article:not(.featured,[hidden])):nth-last-child(1 of article:not([hidden])) {
+    grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr;
+    .screen { border-radius:11px 0 0 11px; border-width:0 1px 0 0; border-style:solid; border-color:var(--edge); aspect-ratio:auto; min-height:220px }
+    .screen img { position:absolute; inset:0; object-position:left }
+    .status { right:auto; left:12px }
+  }
 }
 @media(max-width:850px){
   .room { background-position:34% center }
