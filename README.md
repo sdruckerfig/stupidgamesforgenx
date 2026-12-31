@@ -2,7 +2,7 @@
 
 [Visit the arcade](https://stupidgamesforgenx.com/)
 
-A static promotional site for nine games by Drucker Dataworks, Inc. Horny Alien Attack! is the first featured game at Release 1.0, with a link to [the iPhone and iPad app](https://apps.apple.com/us/app/horny-alien-attack-mobile/id6849818632). Angry Monsters on a High Protein Diet is the second, in Beta. The seven Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow and Let’s Play Global Thermonuclear War are screenshot previews only. The repo contains no game builds.
+A static promotional site for nine games by Drucker Dataworks, Inc. Horny Alien Attack! is the first featured game at Release 1.0, with a link to [the iPhone and iPad app](https://apps.apple.com/app/horny-alien-attack-mobile/id6849818632). Angry Monsters on a High Protein Diet is the second. Its browser version is a desktop beta, and [the iPhone and iPad app](https://apps.apple.com/app/monsters-on-a-protein-diet/id6853283871) is sold as Monsters on a Protein Diet. Both apps are sold in the United States and Canada. The seven Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow and Let’s Play Global Thermonuclear War are screenshot previews only. The repo contains no game builds.
 
 ## Local preview
 
@@ -16,7 +16,7 @@ Each `article` in [index.html](index.html) contains the description, accent colo
 2. Set the screenshot link and its thumbnail, then set `data-next` for the second shot. Describe the images in the thumbnail alt text and `data-caption`. Use real game screenshots.
 3. A public game has a `.launch` link. A preview has a `.preview` link to its first screenshot. Never include private build URLs, credentials or unpublished binaries. The filter and random picker derive eligibility from the launch links.
 4. Set the `.status` label. Every game is an Alpha except the two featured games and anything marked Coming soon. List those exceptions in `statuses` in [check.py](check.py).
-5. The `.app` panel describes the version that is live on the App Store. Check its city count, features and price against the listing after each app release.
+5. An `.app` panel describes the version that is live on the App Store. Check its name, city count, features and price against the listing after each app release. List its link in `stores` in [check.py](check.py).
 6. Run `python3 check.py`, `node --check arcade.js` and `node --check music.js`. Exercise the galleries with arrow keys and Escape at phone and desktop widths before pushing.
 
 [arcade.js](arcade.js) controls the dialogs, filters, random selection, narration and music switch. [music.js](music.js) synthesizes an original tune, “Past Curfew,” after the listener opts in. [style.css](style.css) includes the responsive layouts, motion preferences and local font faces.

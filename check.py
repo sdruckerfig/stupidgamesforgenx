@@ -8,7 +8,10 @@ import re
 root = Path(__file__).resolve().parent
 domain = 'stupidgamesforgenx.com'
 home = f'https://{domain}/'
-app_store = 'https://apps.apple.com/us/app/horny-alien-attack-mobile/id6849818632'
+stores = {
+    'Horny Alien Attack!': 'https://apps.apple.com/app/horny-alien-attack-mobile/id6849818632',
+    'Angry Monsters on a High Protein Diet': 'https://apps.apple.com/app/monsters-on-a-protein-diet/id6853283871',
+}
 launches = {
     'Angry Monsters on a High Protein Diet': 'https://sdruckerfig.github.io/monstrousdestruction/',
     'The Joy of Ex': 'https://the-joy-of-ex.sdruckerfig2.chatgpt.site/',
@@ -22,7 +25,7 @@ previews = {'Nuke ’Em Till They Glow', 'Let’s Play Global Thermonuclear War'
 # Every other game is an Alpha.
 statuses = {
     'Horny Alien Attack!': 'Featured · Release 1.0',
-    'Angry Monsters on a High Protein Diet': 'Featured · Beta',
+    'Angry Monsters on a High Protein Diet': 'Featured · Desktop beta',
     'Let’s Play Global Thermonuclear War': 'Coming soon',
 }
 scripts = json.loads((root / 'intros.json').read_text())
@@ -116,7 +119,7 @@ class Catalog(HTMLParser):
         assert title not in self.games
         self.games.add(title)
         assert card['status'] == statuses.get(title, 'Alpha'), title
-        assert card.get('store') == (app_store if title == 'Horny Alien Attack!' else None), title
+        assert card.get('store') == stores.get(title), title
         assert card['time'] == card['when'].strftime('Updated %b %d, %Y'), title
         paths = {card['screen'], card['next'], card['thumbnail']}
         assert len(paths) == 3 and all(p.startswith('assets/screens/') for p in paths)
@@ -133,10 +136,10 @@ assert catalog.canonical == [home], 'Expected exactly one canonical URL'
 assert catalog.social == {'og:url': home, 'og:image': home + 'assets/share.jpg'}
 assert catalog.games == set(launches) | previews
 assert catalog.intros == set(scripts) and len(scripts) == len(catalog.games) + 1
-assert catalog.links == {app_store, *launches.values()}
+assert catalog.links == {*stores.values(), *launches.values()}
 for path in re.findall(r'url\(([^)]+)\)', (root / 'style.css').read_text()):
     asset(path)
 asset('assets/share.jpg')
-print(f'Verified domain, social metadata, {len(catalog.games)} games, {len(launches)} public links, '
+print(f'Verified domain, social metadata, {len(catalog.games)} games, {len(launches)} public links, {len(stores)} App Store links, '
       f'{len(previews)} previews, {len(scripts)} narrated intros, '
       'release labels, dates and local assets.')
