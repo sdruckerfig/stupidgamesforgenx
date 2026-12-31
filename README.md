@@ -2,7 +2,7 @@
 
 [Visit the arcade](https://stupidgamesforgenx.com/)
 
-A static promotional site for nine games by Drucker Dataworks, Inc. Horny Alien Attack! is the first featured game at Release 1.0, with a link to [the iPhone and iPad app](https://apps.apple.com/app/horny-alien-attack-mobile/id6849818632). Angry Monsters on a High Protein Diet is the second. Its browser version is a desktop beta, and [the iPhone and iPad app](https://apps.apple.com/app/monsters-on-a-protein-diet/id6853283871) is sold as Monsters on a Protein Diet. Both apps are sold in the United States and Canada. The seven Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow and Let’s Play Global Thermonuclear War are screenshot previews only. The repo contains no game builds.
+A static promotional site for nine games by Drucker Dataworks, Inc. Horny Alien Attack! is the first featured game, with a link to [the iPhone and iPad app](https://apps.apple.com/app/horny-alien-attack-mobile/id6849818632). Angry Monsters on a High Protein Diet is the second. Its browser version is for desktop, and [the iPhone and iPad app](https://apps.apple.com/app/monsters-on-a-protein-diet/id6853283871) is sold as Monsters on a Protein Diet. Both games are at Release 1.0, and both apps are sold in the United States and Canada. The seven Play buttons open the public games directly, including [50 Worst Dates](https://fifty-worst-dates.sdruckerfig2.chatgpt.site/). Nuke ’Em Till They Glow and Let’s Play Global Thermonuclear War are screenshot previews only. The repo contains no game builds.
 
 ## Local preview
 
